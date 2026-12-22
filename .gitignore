@@ -7,3 +7,4 @@ packages/
 *.suo
 *.cache
 _ReSharper.*
+docs/

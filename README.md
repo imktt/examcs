@@ -1,7 +1,3 @@
-# Каркас экзаменационного проекта (собирается СЕЙЧАС, без пакета EF и без .edmx)
-
-Проект: WPF App (.NET Framework 4.8), страницы: LoginWindow (вход) → MainWindow (главное окно).
-Формула препода в `App.xaml.cs` уже активна:
 
 ```csharp
 public static Entities.sofronovadEntities Context { get; } = new Entities.sofronovadEntities();
@@ -38,24 +34,3 @@ public static User CurrentUser = null;
 - `Entities\BuildStub.cs` — ЗАГУШКА ДЛЯ СБОРКИ (удалить после генерации .edmx, см. выше)
 - `Resources\Images\placeholder.png` — NO PHOTO (сгенерён; также пакуется рядом с exe)
 - `sql\01_create_database.sql` — развёртывание БД (sqlcmd -S . -i sql\...)
-- `scripts\setup_images.ps1` — перегенерация placeholder (уже сгенерён)
-- `STUDY_GUIDE.md` / `ЗАЩИТА.md` — как писать руками и как сдавать (порядок препода: стили → база → вход → главное окно)
-
-## Собрать
-
-```
-"C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe" ExamApp.sln /p:Configuration=Debug
-bin\Debug\ExamApp.exe
-```
-
-Проверка после сборки: вход `admin / admin888` → главное окно «вошёл: admin»;
-список 5 товаров; «кофе» → 1; «Продукты» → 2; снять фильтр → 5; Цена ↓ → 8990…64.5;
-у товаров «NO PHOTO»; 15% красный, 0% чёрный; счётчик 5→1.
-
-## Под свой билет (после того, как всё заработало)
-
-1. `sql\01_create_database.sql` — имена/поля таблиц под абзац 1–2 документа.
-2. Не переписывать сущности (сгенерированы .edmx); доп. свойство — отдельным partial-файлом, не трогая сгенерированный.
-3. `MainWindow.xaml` — колонки GridView/поля карточки/имена в ApplyFilter (имена свойств модели).
-4. App.config — Data Source своей БД/instance; App.xaml — 8 значений цветов/шрифтов из документа (балл).
-Всё остальное не меняется.
