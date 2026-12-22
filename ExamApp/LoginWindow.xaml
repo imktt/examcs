@@ -1,0 +1,33 @@
+<Window x:Class="ExamApp.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Вход" Width="360" Height="260"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BrushBg}"
+        FontFamily="{StaticResource FontMain}"
+        FontSize="{StaticResource FontSizeBase}">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>   <!-- заголовок -->
+            <RowDefinition Height="Auto"/>   <!-- поля -->
+            <RowDefinition Height="Auto"/>   <!-- кнопка -->
+            <RowDefinition Height="Auto"/>   <!-- ошибка -->
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Вход в систему"
+                   FontFamily="{StaticResource FontTitle}" FontSize="{StaticResource FontSizeTitle}"
+                   FontWeight="Bold" Foreground="{StaticResource BrushText}"/>
+
+        <StackPanel Grid.Row="1" Margin="0,16,0,0">
+            <TextBox x:Name="txtLogin" Style="{StaticResource TbInput}" Text="admin" ToolTip="Логин"/>
+            <PasswordBox x:Name="txtPassword" Style="{StaticResource PbInput}" Password="admin888"
+                         ToolTip="Пароль"/>
+        </StackPanel>
+
+        <Button Grid.Row="2" Content="Войти" HorizontalAlignment="Left"
+                Style="{StaticResource BtnPrimary}" Click="Login_Click"/>
+
+        <TextBlock Grid.Row="3" x:Name="txtError" Foreground="{StaticResource BrushDiscountRed}"
+                   TextWrapping="Wrap" Margin="0,10,0,0"/>
+    </Grid>
+</Window>
